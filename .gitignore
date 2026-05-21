@@ -1,0 +1,4 @@
+chrome-*/
+chrome-profile*/
+*.png
+!capsl-logo.png

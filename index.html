@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAPSL HSE Reporting Platform</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-lockup">
+            <div class="brand-logo-card">
+              <img src="./capsl-logo.png" alt="CAPSL Compression and Power Systems Limited logo" />
+            </div>
+            <div>
+              <span>HSE Reporting Platform</span>
+            </div>
+          </div>
+          <p>Safety observations, incident reporting, action ownership, and close-out assurance.</p>
+        </div>
+
+        <nav class="nav" aria-label="HSE platform navigation">
+          <button class="nav-item active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="report">Submit Report</button>
+          <button class="nav-item" data-view="actions">Action Close-Out</button>
+          <button class="nav-item" data-view="analytics">Reports & Analytics</button>
+          <button class="nav-item" data-view="people">Assigned Personnel</button>
+          <button class="nav-item" data-view="documents">Documents</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span>Current Role</span>
+          <strong>James O.</strong>
+          <small>HSE Administrator</small>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="hero-card">
+          <div>
+            <p class="eyebrow">Compression and Power Systems Limited</p>
+            <h1 id="page-title">Dashboard</h1>
+            <p id="page-subtitle">Real-time overview of safety reports, open actions, and close-out performance.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="icon-button" id="notification-button" title="Notifications">
+              <span class="bell-dot">7</span>
+              N
+            </button>
+            <button class="avatar-button" data-view="people" title="Assigned personnel">JO</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard-view">
+          <div class="command-row">
+            <label class="search">
+              <span>Search</span>
+              <input id="global-search" type="search" placeholder="Find report ID, location, reporter, status..." />
+            </label>
+            <select id="site-filter" aria-label="Filter by location">
+              <option value="All">All locations</option>
+              <option value="Oben Plant">Oben Plant</option>
+              <option value="Egbaoma">Egbaoma</option>
+              <option value="Sapele West">Sapele West</option>
+              <option value="Lagos Workshop">Lagos Workshop</option>
+            </select>
+            <button class="primary-button" data-view="report">New HSE Report</button>
+          </div>
+
+          <div class="metric-grid" id="metric-grid"></div>
+
+          <section class="panel report-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recent HSE Reports</h2>
+                <p>Track every report from submission to action ownership and final close-out.</p>
+              </div>
+              <button class="secondary-button" data-view="actions">View Action Board</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Report ID</th>
+                    <th>Title</th>
+                    <th>Location</th>
+                    <th>Severity</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Due</th>
+                  </tr>
+                </thead>
+                <tbody id="reports-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="support-grid">
+            <section class="panel">
+              <div class="panel-header compact">
+                <h2>Critical Actions</h2>
+                <button class="text-button" data-view="actions">Manage</button>
+              </div>
+              <div id="critical-list" class="stack-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header compact">
+                <h2>Safety Quality Standard</h2>
+                <span class="pill good">Audit ready</span>
+              </div>
+              <div class="standard-list">
+                <article><strong>Clear ownership</strong><span>Every report must have one accountable action owner.</span></article>
+                <article><strong>Evidence based close-out</strong><span>Closure requires action note, evidence status, and reviewer trail.</span></article>
+                <article><strong>Escalation discipline</strong><span>Overdue high severity items remain visible until closed.</span></article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="report-view">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Submit HSE Report</h2>
+                  <p>Simple enough for field staff, structured enough for audit and management review.</p>
+                </div>
+                <span class="pill warning">Actionable</span>
+              </div>
+              <form id="hse-form" class="form-grid">
+                <label>Report Type
+                  <select name="type">
+                    <option>Unsafe Condition</option>
+                    <option>Unsafe Act</option>
+                    <option>Near Miss</option>
+                    <option>Incident</option>
+                    <option>Environmental</option>
+                    <option>Permit / Procedure Deviation</option>
+                  </select>
+                </label>
+                <label>Severity
+                  <select name="severity">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                  </select>
+                </label>
+                <label>Location
+                  <select name="location">
+                    <option>Oben Plant</option>
+                    <option>Egbaoma</option>
+                    <option>Sapele West</option>
+                    <option>Lagos Workshop</option>
+                  </select>
+                </label>
+                <label>Action Owner
+                  <select name="owner">
+                    <option>Aisha Bello</option>
+                    <option>Chidi Okoro</option>
+                    <option>Emeka Nwosu</option>
+                    <option>Michael A.</option>
+                    <option>Samuel A.</option>
+                  </select>
+                </label>
+                <label>Due Date
+                  <input name="due" type="date" value="2026-05-24" />
+                </label>
+                <label>Reported By
+                  <input name="reporter" value="James O." />
+                </label>
+                <label class="full">Report Title
+                  <input name="title" value="PPE not worn in compressor work area" />
+                </label>
+                <label class="full">What happened?
+                  <textarea name="description">Contractor observed inside the compressor work area without eye protection during filter replacement preparation.</textarea>
+                </label>
+                <label class="full">Required Corrective Action
+                  <textarea name="action">Stop the task, re-brief the crew, provide correct PPE, and upload toolbox talk evidence before resuming work.</textarea>
+                </label>
+                <div class="form-actions full">
+                  <button class="secondary-button" type="reset">Reset</button>
+                  <button class="primary-button" type="submit">Assign Report</button>
+                </div>
+              </form>
+            </section>
+
+            <aside class="panel">
+              <h2>Report Guidance</h2>
+              <div class="guidance-list">
+                <article><span>1</span><div><strong>Describe the risk plainly</strong><p>Use direct language. Avoid blame. Capture location, people involved, equipment, and immediate hazard.</p></div></article>
+                <article><span>2</span><div><strong>Assign the right owner</strong><p>The action owner receives accountability to accept, complete, and close out with evidence.</p></div></article>
+                <article><span>3</span><div><strong>Close with proof</strong><p>Photo evidence, toolbox talk, permit correction, inspection record, or supervisor note should be attached in the full product.</p></div></article>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="actions-view">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Assigned HSE Close-Out Board</h2>
+                <p>Owners can accept actions, close out completed work, and keep supervisors aligned.</p>
+              </div>
+              <div class="segmented">
+                <button class="active" data-status-filter="All">All</button>
+                <button data-status-filter="Open">Open</button>
+                <button data-status-filter="In Progress">In Progress</button>
+                <button data-status-filter="Closed">Closed</button>
+              </div>
+            </div>
+            <div class="action-board" id="action-board"></div>
+          </section>
+        </section>
+
+        <section class="view" id="analytics-view">
+          <div class="analytics-grid">
+            <section class="panel">
+              <h2>Severity Distribution</h2>
+              <div id="severity-bars" class="bar-chart"></div>
+            </section>
+            <section class="panel">
+              <h2>Close-Out Performance</h2>
+              <div class="performance-card">
+                <strong id="close-rate">0%</strong>
+                <span>Closed reports</span>
+                <p>Target: 90% close-out within agreed due dates for medium and high severity reports.</p>
+              </div>
+            </section>
+            <section class="panel wide-panel">
+              <h2>Management Recommendations</h2>
+              <div class="recommendation-list">
+                <article><strong>Weekly HSE action review</strong><p>Hold a 20-minute review for open high severity and overdue actions.</p></article>
+                <article><strong>Standardized evidence rules</strong><p>Make photo evidence mandatory for unsafe condition close-out.</p></article>
+                <article><strong>Supervisor escalation</strong><p>Escalate high severity actions 24 hours before due date.</p></article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="people-view">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Assigned Personnel</h2>
+                <p>Action accountability by person, role, and current workload.</p>
+              </div>
+              <button class="secondary-button" id="rebalance-button">Suggest Rebalance</button>
+            </div>
+            <div id="people-grid" class="people-grid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="documents-view">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Documents & Audit Pack</h2>
+                <p>Templates and records expected in a mature oil and gas HSE reporting platform.</p>
+              </div>
+              <button class="primary-button" id="generate-pack">Generate Audit Pack</button>
+            </div>
+            <div class="document-grid">
+              <article><strong>Incident Report Form</strong><span>Controlled template</span></article>
+              <article><strong>Near Miss Register</strong><span>Monthly export</span></article>
+              <article><strong>Corrective Action Tracker</strong><span>Owner and due date trail</span></article>
+              <article><strong>Close-Out Evidence Pack</strong><span>Photos, notes, approvals</span></article>
+              <article><strong>HSE KPI Summary</strong><span>Executive review</span></article>
+              <article><strong>Permit Deviation Log</strong><span>Procedure assurance</span></article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <button class="fab" data-view="report" title="Create new HSE report">+</button>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
